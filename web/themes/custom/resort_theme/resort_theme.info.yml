@@ -1,0 +1,25 @@
+name: Resort Theme
+type: theme
+description: 'Custom theme for resort website inspired by Four Seasons design'
+package: Custom
+version: VERSION
+core_version_requirement: ^9 || ^10
+base theme: bootstrap_barrio
+
+libraries:
+  - resort_theme/global-styling
+  - resort_theme/hero-banner
+  - resort_theme/reviews
+
+regions:
+  navigation: Navigation
+  navigation_collapsible: 'Navigation (Collapsible)'
+  header: Header
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar_first: 'Primary Sidebar'
+  sidebar_second: 'Secondary Sidebar'
+  footer: Footer
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'

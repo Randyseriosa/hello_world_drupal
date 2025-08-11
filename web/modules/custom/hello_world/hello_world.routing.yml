@@ -1,0 +1,14 @@
+hello_world.content:
+  path: '/hello'
+  defaults:
+    _controller: '\Drupal\hello_world\Controller\HelloWorldController::content'
+    _title: 'Hello World Page'
+  requirements:
+    _permission: 'access content'
+
+hello_world.json:
+  path: '/hello/json'
+  defaults:
+    _controller: '\Drupal\hello_world\Controller\HelloWorldController::json'
+  requirements:
+    _permission: 'access content'

@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Theme implementation to display a review node.
+ */
+#}
+
+<article{{ attributes.addClass('review-card') }}>
+  <div class="review-header">
+    <div class="reviewer-info">
+      <div class="reviewer-avatar">
+        {{ content.field_first_name.0['#context']['value']|first }}{{ content.field_last_name.0['#context']['value']|first }}
+      </div>
+      <div class="reviewer-details">
+        <h4>{{ content.field_first_name.0['#context']['value'] }} {{ content.field_last_name.0['#context']['value'] }}</h4>
+        <div class="review-date">{{ node.created.value|format_date('custom', 'F j, Y') }}</div>
+      </div>
+    </div>
+    <div class="star-rating">
+      {% set rating = content.field_star_rating.0['#context']['value'] %}
+      {% for i in 1..5 %}
+        <span class="star {{ i <= rating ? '' : 'empty' }}">★</span>
+      {% endfor %}
+    </div>
+  </div>
+  
+  <div class="review-comment">
+    {{ content.field_comments.0['#context']['value']|raw }}
+  </div>
+</article>

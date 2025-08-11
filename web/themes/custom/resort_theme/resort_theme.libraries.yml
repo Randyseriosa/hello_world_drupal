@@ -1,0 +1,30 @@
+global-styling:
+  version: VERSION
+  css:
+    theme:
+      css/style.css: {}
+  js:
+    js/resort-theme.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupalSettings
+
+hero-banner:
+  version: VERSION
+  css:
+    theme:
+      css/hero-banner.css: {}
+  js:
+    js/hero-banner.js: {}
+  dependencies:
+    - resort_theme/global-styling
+
+reviews:
+  version: VERSION
+  css:
+    theme:
+      css/reviews.css: {}
+  js:
+    js/reviews.js: {}
+  dependencies:
+    - resort_theme/global-styling

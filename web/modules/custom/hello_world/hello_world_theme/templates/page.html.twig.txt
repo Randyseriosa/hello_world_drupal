@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * Hello World theme's implementation to display a single page.
+ */
+#}
+<div class="layout-container">
+
+  <header role="banner">
+    {{ page.header }}
+    {% if site_name %}
+      <div class="site-name">
+        <a href="{{ front_page }}">{{ site_name }}</a>
+      </div>
+    {% endif %}
+    {{ page.primary_menu }}
+    {{ page.secondary_menu }}
+  </header>
+
+  {{ page.highlighted }}
+
+  {{ page.help }}
+
+  <main role="main">
+    <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+
+    <div class="layout-content">
+      {{ page.content }}
+    </div>{# /.layout-content #}
+
+    {% if page.sidebar_first %}
+      <aside class="layout-sidebar-first" role="complementary">
+        {{ page.sidebar_first }}
+      </aside>
+    {% endif %}
+
+    {% if page.sidebar_second %}
+      <aside class="layout-sidebar-second" role="complementary">
+        {{ page.sidebar_second }}
+      </aside>
+    {% endif %}
+
+  </main>
+
+  {% if page.footer_first or page.footer_second or page.footer_third or page.footer_fourth %}
+    <footer role="contentinfo">
+      <div class="footer-content">
+        {{ page.footer_first }}
+        {{ page.footer_second }}
+        {{ page.footer_third }}
+        {{ page.footer_fourth }}
+      </div>
+    </footer>
+  {% endif %}
+
+</div>{# /.layout-container #}

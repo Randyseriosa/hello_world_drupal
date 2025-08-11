@@ -1,0 +1,84 @@
+<?php
+
+/**
+ * @file
+ * Contains resort_reviews.module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Field\BaseFieldDefinition;
+
+/**
+ * Implements hook_theme().
+ */
+function resort_reviews_theme($existing, $type, $theme, $path) {
+  return [
+    'node__review' => [
+      'template' => 'node--review',
+      'base hook' => 'node',
+    ],
+    'views_view__reviews' => [
+      'template' => 'views-view--reviews',
+      'base hook' => 'views_view',
+    ],
+    'reviews_page' => [
+      'template' => 'reviews-page',
+      'variables' => [
+        'reviews' => [],
+        'stats' => [],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_entity_base_field_info().
+ */
+function resort_reviews_entity_base_field_info(EntityTypeInterface $entity_type) {
+  $fields = [];
+
+  if ($entity_type->id() === 'node') {
+    $fields['field_star_rating'] = BaseFieldDefinition::create('integer')
+      ->setLabel(t('Star Rating'))
+      ->setDescription(t('Rating from 1 to 5 stars.'))
+      ->setSettings([
+        'min' => 1,
+        'max' => 5,
+      ])
+      ->setDefaultValue(5)
+      ->setDisplayOptions('view', [
+        'label' => 'above',
+        'type' => 'number_integer',
+        'weight' => -4,
+      ])
+      ->setDisplayOptions('form', [
+        'type' => 'number',
+        'weight' => -4,
+      ])
+      ->setDisplayConfigurable('form', TRUE)
+      ->setDisplayConfigurable('view', TRUE);
+  }
+
+  return $fields;
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function resort_reviews_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Add custom validation and styling to review forms
+  if (strpos($form_id, 'webform_submission_review_form') === 0) {
+    $form['#attached']['library'][] = 'resort_theme/reviews';
+    
+    // Add star rating JavaScript functionality
+    if (isset($form['rating'])) {
+      $form['rating']['#prefix'] = '<div class="star-rating-input">';
+      $form['rating']['#suffix'] = '</div>';
+      
+      for ($i = 1; $i <= 5; $i++) {
+        $form['rating']['#prefix'] .= '<span class="star-input" data-rating="' . $i . '">★</span>';
+      }
+    }
+  }
+}

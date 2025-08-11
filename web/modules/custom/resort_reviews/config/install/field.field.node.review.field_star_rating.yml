@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_star_rating
+    - node.type.review
+id: node.review.field_star_rating
+field_name: field_star_rating
+entity_type: node
+bundle: review
+label: 'Star Rating'
+description: 'Rating from 1 to 5 stars'
+required: true
+translatable: true
+default_value:
+  - value: 5
+default_value_callback: ''
+settings:
+  min: 1
+  max: 5
+field_type: integer

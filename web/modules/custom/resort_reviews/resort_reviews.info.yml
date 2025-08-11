@@ -1,0 +1,13 @@
+name: Resort Reviews
+description: Custom module for managing resort guest reviews
+type: module
+version: 1.0
+core_version_requirement: ^9 || ^10
+package: Custom
+
+dependencies:
+  - drupal:field
+  - drupal:node
+  - drupal:views
+  - drupal:webform
+  - recaptcha

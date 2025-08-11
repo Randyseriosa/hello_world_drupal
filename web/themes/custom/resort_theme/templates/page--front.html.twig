@@ -1,0 +1,100 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a single page.
+ */
+#}
+
+<div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner" aria-label="{{ 'Site header'|t}}">
+      {{ page.header }}
+      {% if page.navigation or page.navigation_collapsible %}
+        {% block navbar %}
+          {%
+            set navbar_classes = [
+              'navbar',
+              theme.settings.navbar_inverse ? 'navbar-inverse' : 'navbar-default',
+              theme.settings.navbar_position ? 'navbar-' ~ theme.settings.navbar_position|clean_class : container,
+            ]
+          %}
+          <nav{{ navbar_attributes.addClass(navbar_classes) }} id="navbar" role="navigation" aria-labelledby="navbar-toggle">
+            <div class="{{ container }}">
+              <div class="navbar-header">
+                {{ page.navigation }}
+                {% if page.navigation_collapsible %}
+                  <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false" aria-controls="navbar-collapse" aria-label="Toggle navigation">
+                    <span class="sr-only">{{ 'Toggle navigation'|t }}</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                  </button>
+                {% endif %}
+              </div>
+
+              {% if page.navigation_collapsible %}
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                  {{ page.navigation_collapsible }}
+                </div>
+              {% endif %}
+            </div>
+          </nav>
+        {% endblock %}
+      {% endif %}
+    </header>
+
+    {# Hero Banner Section #}
+    <section class="hero-banner" style="background-image: url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080');">
+      <div class="hero-content">
+        <h1 class="hero-title">Paradise Awaits</h1>
+        <p class="hero-subtitle">Experience Luxury Beyond Imagination</p>
+        <p class="hero-description">
+          Discover an oasis of tranquility where pristine beaches meet world-class amenities. 
+          Our resort offers an unforgettable escape in one of the world's most beautiful destinations.
+        </p>
+        <div class="hero-cta">
+          <a href="/reservations" class="btn btn-primary btn-lg">Book Your Stay</a>
+          <a href="/about" class="btn btn-secondary btn-lg">Explore More</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+        <span>Discover More</span>
+      </div>
+    </section>
+
+    <div class="main-container {{ container }} js-quickedit-main-content">
+      <div class="row">
+
+        {% if page.highlighted %}
+          <div class="highlighted">{{ page.highlighted }}</div>
+        {% endif %}
+
+        {% if page.sidebar_first %}
+          <aside class="col-sm-3" role="complementary">
+            {{ page.sidebar_first }}
+          </aside>
+        {% endif %}
+
+        <main{{ content_attributes.addClass('main-content', 'col-sm-' ~ main_content_width) }} id="main" role="main">
+          <a id="main-content" tabindex="-1"></a>
+          {{ page.content }}
+        </main>
+
+        {% if page.sidebar_second %}
+          <aside class="col-sm-3" role="complementary">
+            {{ page.sidebar_second }}
+          </aside>
+        {% endif %}
+
+      </div>
+    </div>
+
+    {% if page.footer %}
+      <footer class="footer {{ container }}" role="contentinfo">
+        {{ page.footer }}
+      </footer>
+    {% endif %}
+
+  </div>
+</div>

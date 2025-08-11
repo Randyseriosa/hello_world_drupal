@@ -1,0 +1,87 @@
+{#
+/**
+ * @file
+ * Reviews page template.
+ */
+#}
+
+<div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner" aria-label="{{ 'Site header'|t}}">
+      {{ page.header }}
+      {% if page.navigation or page.navigation_collapsible %}
+        {% block navbar %}
+          {%
+            set navbar_classes = [
+              'navbar',
+              theme.settings.navbar_inverse ? 'navbar-inverse' : 'navbar-default',
+              theme.settings.navbar_position ? 'navbar-' ~ theme.settings.navbar_position|clean_class : container,
+            ]
+          %}
+          <nav{{ navbar_attributes.addClass(navbar_classes) }} id="navbar" role="navigation" aria-labelledby="navbar-toggle">
+            <div class="{{ container }}">
+              <div class="navbar-header">
+                {{ page.navigation }}
+                {% if page.navigation_collapsible %}
+                  <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false" aria-controls="navbar-collapse" aria-label="Toggle navigation">
+                    <span class="sr-only">{{ 'Toggle navigation'|t }}</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                  </button>
+                {% endif %}
+              </div>
+
+              {% if page.navigation_collapsible %}
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                  {{ page.navigation_collapsible }}
+                </div>
+              {% endif %}
+            </div>
+          </nav>
+        {% endblock %}
+      {% endif %}
+    </header>
+
+    <div class="reviews-container">
+      <div class="{{ container }}">
+        <div class="reviews-header">
+          <h1>Guest Reviews</h1>
+          <p class="lead">Read what our guests have to say about their experience at Paradise Resort</p>
+          
+          <div class="reviews-stats">
+            <div class="stat-item">
+              <span class="stat-number">4.8</span>
+              <span class="stat-label">Average Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">1,247</span>
+              <span class="stat-label">Total Reviews</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">96%</span>
+              <span class="stat-label">Recommend</span>
+            </div>
+          </div>
+        </div>
+
+        <main{{ content_attributes.addClass('main-content') }} id="main" role="main">
+          {{ page.content }}
+        </main>
+
+        <div class="review-submission">
+          <h3>Share Your Experience</h3>
+          <p>We'd love to hear about your stay at Paradise Resort. Your feedback helps us continue to provide exceptional service.</p>
+          <a href="/submit-review" class="btn btn-primary btn-lg">Write a Review</a>
+        </div>
+      </div>
+    </div>
+
+    {% if page.footer %}
+      <footer class="footer {{ container }}" role="contentinfo">
+        {{ page.footer }}
+      </footer>
+    {% endif %}
+
+  </div>
+</div>
